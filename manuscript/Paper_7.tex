@@ -1,0 +1,380 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,headheight=12pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathptmx,graphicx,booktabs,array,xcolor,titlesec,fancyhdr,caption,microtype}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{156481}
+\definecolor{ink}{HTML}{172631}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={Physics-informed multi-fidelity surrogate digital twin and adaptive POMDP inspection planning for hydrogen-assisted fatigue},
+pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
+\fancyhead[R]{\footnotesize\itshape Physics-informed digital twin and adaptive POMDP for hydrogen pipelines}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[L]{\footnotesize\itshape Preprint submitted for peer review}\fancyfoot[R]{\small\thepage}\renewcommand{\footrulewidth}{.35pt}}
+\titleformat{\section}{\normalfont\fontsize{11}{12.5}\selectfont\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{.42em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{4pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Fig.}
+\setlength\parindent{1em}
+\setlength\columnsep{6.5mm}
+\setlength\textfloatsep{12pt plus 2pt minus 3pt}
+\setlength\dbltextfloatsep{13pt plus 2pt minus 3pt}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{2.4pt}
+\setlength{\emergencystretch}{1.35em}
+\widowpenalty=7000 \clubpenalty=6500
+\newcommand{\fig}[3]{\begin{figure*}[!t]\centering\includegraphics[width=.98\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure*}}
+\newcommand{\dk}{\Delta K}
+\newcommand{\ku}{\,\mathrm{MPa}\sqrt{\mathrm{m}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{doi.org/#1}}}
+
+\begin{document}
+\lefthyphenmin=2\relax \righthyphenmin=3\relax
+\hyphenpenalty=150 \doublehyphendemerits=50000
+\finalhyphendemerits=50000 \brokenpenalty=10000
+\hyphenation{MPa HEDE Table Section Appendix surrogate frailty}
+\twocolumn[{
+\begingroup\parindent=0pt
+{\raggedright\fontsize{18.5}{21.5}\selectfont Physics-informed multi-fidelity surrogate digital twin and adaptive POMDP inspection planning for hydrogen-assisted fatigue
+\par}
+\vspace{9pt}
+{\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}
+\vspace{5pt}
+{\small\itshape $^{\mathrm{a}}$ Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, Germany\\
+$^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\par}
+\vspace{4pt}
+{\small $^{*}$ \textit{Corresponding author:}\quad
+\href{mailto:chimezienwok@gmail.com}{chimezienwok@gmail.com} (K.C. Nwokebirinwa);\quad
+\href{mailto:dirk.peschka@wias-berlin.de}{dirk.peschka@wias-berlin.de} (D. Peschka)\par}
+\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\begin{minipage}[t]{.247\textwidth}
+{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
+\small\textit{Keywords}\\
+Digital twin\\
+Physics-informed Gaussian process\\
+Hydrogen embrittlement\\
+Particle filtering\\
+POMDP\\
+Risk-based inspection
+\end{minipage}\hfill
+\begin{minipage}[t]{.713\textwidth}
+{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}
+\fontsize{9.5}{11.15}\selectfont
+Repurposing steel transmission pipelines for gaseous hydrogen creates a tight coupling between crack-tip hydrogen transport kinetics, uncertain non-destructive testing (NDT) sizing, persistent flaw-level detectability heterogeneity, and multi-decade inspection economics. Existing integrity workflows either evaluate high-fidelity continuum fracture models off-line at prohibitive cost or optimize pre-committed open-loop inspection schedules that cannot adapt to live in-line inspection (ILI) outcomes. We present a closed-loop, physics-informed digital twin and adaptive partially observable Markov decision process (POMDP) framework bridging continuum phase-field fracture physics to real-time pipeline asset management. First, an exact Cholesky anisotropic Mat\'ern-5/2 physics-informed residual Gaussian process (PI-GP) fuses 65 sub-pixel digitized NIST API~5L~X52 and X70 experimental hydrogen fatigue measurements with a dimensionless Damk\"ohler Modified Paris' Law prior derived from coupled chemo-elastoplastic phase-field simulations. While a black-box GP matches five-fold interpolation accuracy, the PI-GP cuts high-$\dk$ out-of-distribution extrapolation error by 31\% (0.243 vs.\ 0.352 in $\log_{10}\dd a/\dd N$) and blind multi-grade X52-to-X70 transfer error by 71\% (0.204 vs.\ 0.697, $3.4\times$ lower) with 100\% 95\% predictive interval coverage and $4\,\mu\mathrm{s}$ per query. Second, a 2,048-particle Sequential Monte Carlo digital twin tracks the joint hidden state $(a_t,c_t,\ln X_C,\eta_{\rm pod})$ in $12.9$~ms per cycle, explicitly accounting for persistent flaw-level detectability frailty $\eta_{\rm pod}$ during negative-evidence (missed-scan) updates. Third, across 10,000 paired 40-year X65 pipeline lifecycles under realistic EMAT sizing cutoffs ($d_{\rm acc}=3$~mm), the frailty-aware adaptive POMDP reduces mean inspections by 32\%, slashes 40-year failure probability by 58\% (6.2 vs.\ 14.6 per 1,000), and cuts expected lifecycle cost by 37.6\% relative to two-year periodic inspection (and 29\% below open-loop Pareto scheduling). Crucially, a naive independent-NDT POMDP suffers catastrophic failure amplification under persistent frailty (81.4 vs.\ 52.3 per 1,000, $-18.8\%$ cost penalty), whereas the frailty-aware POMDP remains superior across all tested consequence-to-repair cost ratios (31.7\%--35.7\% savings) and halves failures under $-10\%$ EMAT wall undercall bias (41.0\% cost savings).
+\end{minipage}
+\par\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\endgroup
+}]
+\thispagestyle{start}
+
+\section{Introduction}
+Transitioning high-pressure natural gas transmission networks to pure gaseous hydrogen---such as Europe's planned hydrogen backbone and Germany's repurposed steel core grid---places existing API~5L pipeline steels under cyclic hydrogen-assisted fatigue crack growth (HA-FCG)~\cite{asme3112,slifka,ronevich}. In pressurized hydrogen, atomic hydrogen diffuses into the crack-tip hydrostatic stress and plastic zone, accelerating fatigue crack growth by one to two orders of magnitude relative to ambient air depending on pressure, steel microstructure, weld residual stress, and cyclic loading-ramp frequency~\cite{amaro,drexler,san,bortot}. Ensuring structural integrity over 40-year service horizons requires uniting three traditionally separate disciplines: continuum chemo-mechanical fracture modeling, probabilistic non-destructive testing (NDT) characterization, and sequential inspection-and-maintenance optimization~\cite{maljaars,straub2005,dnvc210}.
+
+In recent companion studies, we established the deterministic and open-loop probabilistic foundations of this multiscale problem:
+\begin{enumerate}
+  \item \textit{Continuum chemo-elastoplastic phase-field kinetics}~\cite{paper6}: 2D FEniCSx simulations coupling Miehe phase-field fracture, $J_2$ plasticity, Oriani trapping, and HEDE/HELP mechanisms across API~5L~X52 and X70 specimens collapse frequency-dependent HA-FCG onto a universal Damk\"ohler number $\Pi = D_L/(f r_p^2)$ and yield a closed-form Modified Paris' Law.
+  \item \textit{Environmental-switch history transfer}~\cite{paper2}: boundary-layer phase-field simulations demonstrate how air-precracking history rules govern post-switch transients and multi-burst crack trajectories.
+  \item \textit{Repeated-inspection detectability bounds}~\cite{paper1}: sharp Markov--Krein moment bounds prove that ignoring persistent flaw-level detectability heterogeneity (frailty) across linked NDT visits systematically underestimates multi-visit escape and failure probabilities.
+  \item \textit{Open-loop rolling-window scheduling}~\cite{paper3}: exact greedy witness certificates, betting-martingale tests, and Pareto optimization determine minimum pre-committed inspection counts under rolling annual and 40-year cumulative risk limits.
+\end{enumerate}
+
+While these four pillars establish rigorous physics and open-loop reliability guarantees, real pipeline integrity management is \emph{sequential and partially observable}. Operators execute in-line electromagnetic acoustic transducer (EMAT) or ultrasonic (UT) runs, receive noisy crack depth and length indications (often subject to systematic undercall~\cite{phmsa}) or non-detections, and must decide online whether to continue normal operation, tighten the next inspection interval, derate operating pressure, or excavate and repair. High-fidelity 2D finite-element phase-field solvers require minutes to hours per specimen and cannot sit directly inside a real-time Bayesian filter or a 10,000-asset lifecycle optimizer. Conversely, purely data-driven machine learning surrogates trained on sparse laboratory scatter can violate Paris-law monotonicity and collapse during out-of-distribution (OOD) extrapolation~\cite{karniadakis,raissi,rasmussen}. Meanwhile, adaptive POMDP and dynamic Bayesian network planners~\cite{bismut,morato,papakonstantinou,andriotis} almost universally assume conditionally independent inspections given crack size, leaving them exposed to over-optimistic belief contraction when persistent undetectable flaws exist~\cite{paper1}.
+
+\subsection{Contributions}
+This paper closes the multiscale loop by introducing a computationally lightweight, uncertainty-quantified \emph{Physics-Informed Digital Twin and Frailty-Aware Adaptive POMDP} framework with four distinct contributions:
+\begin{enumerate}
+  \item \textbf{Multi-fidelity Physics-Informed Residual GP (PI-GP):} We embed the Damk\"ohler Modified Paris' Law from Ref.~\cite{paper6} as the prior mean of an exact Cholesky anisotropic Mat\'ern-5/2 Gaussian process trained on 65 sub-pixel digitized NIST API~5L~X52 and X70 experimental records~\cite{slifka2012,drexler2017}. We benchmark it directly against a black-box GP (and provide a companion PyTorch Physics-Informed Deep Ensemble for GPU comparison) on five-fold cross-validation, high-$\dk$ extrapolation, and blind X52-to-X70 grade transfer.
+  \item \textbf{Frailty-aware Sequential Monte Carlo Digital Twin:} We formulate a vectorized 2,048-particle filter tracking $(a_t, c_t, \ln X_C, \eta_{\rm pod})$ against a BS~7910 failure assessment diagram (FAD)~\cite{bs} in $12.9$~ms per cycle, explicitly coupling persistent flaw-level detectability frailty $\eta_{\rm pod}$ into missed-detection likelihood updates.
+  \item \textbf{Closed-loop Adaptive POMDP \& Value of Information (VoI):} Using common random numbers over 10,000 paired 40-year X65 asset lifecycles under realistic EMAT sizing cutoffs ($d_{\rm acc}=3$~mm), we benchmark adaptive belief-space policies (including pressure derating) directly against Paper~3's periodic and open-loop Pareto schedules~\cite{paper3}, quantifying lifecycle cost, inspection count, failure risk, and VoI across five industrial cost ratios.
+  \item \textbf{Frailty and sizing-bias stress tests:} We prove quantitatively that a naive independent-NDT POMDP suffers severe safety degradation under persistent frailty and EMAT undercall bias, whereas the frailty-aware Bayesian Digital Twin cuts failures by 58\% nominally and by 49\% under combined frailty and $-10\%$ wall undercall.
+\end{enumerate}
+
+\section{Physics-informed multi-fidelity surrogate}
+\subsection{Damk\"ohler Modified Paris' Law prior mean}
+Let $\mathbf{x} = (\log_{10}\dk,\;\log_{10}\Pi,\;\sigma_{y0}/450,\;I_{\rm vint})^\top \in \mathbb{R}^4$ denote the input feature vector describing stress-intensity range $\dk$ ($\ku$), crack-tip Damk\"ohler number $\Pi$, normalized yield strength, and steel vintage indicator ($I_{\rm vint}\in\{0,1\}$). Following Ref.~\cite{paper6}, the cyclic plastic-zone radius and Damk\"ohler transport similarity parameter are
+\begin{equation}
+  r_p(\dk,\sigma_{y0}) = \frac{1}{3\pi}\!\left(\frac{\sqrt{1000}\,\dk}{2\sigma_{y0}}\right)^2,
+  \qquad
+  \Pi = \frac{D_L}{f_{\rm eff}\,r_p^2},
+  \label{eq:damkohler}
+\end{equation}
+with $r_p$ in mm, pure BCC lattice diffusivity $D_L$ in $\mathrm{mm}^2/\mathrm{s}$ ($1.27\times 10^{-2}$ for X52, $9.50\times 10^{-3}$ for X65, $6.40\times 10^{-3}$ for X70), and single-event loading-ramp frequency $f_{\rm eff}$ in Hz.
+
+The physics prior mean $m_{\rm phys}(\mathbf{x}) = \log_{10}\dot{a}_{\rm prior}$ interpolates smoothly in log-rate between the two-stage BS~7910 ferritic-steel air curve $\dot{a}_{\rm air}(\dk)$~\cite{bs} and the fugacity-scaled ASME Code Case 2938 hydrogen envelope $\dot{a}_{\rm H_2,sat}(\dk,R,p_{\mathrm{H}_2})$~\cite{san,bortot} via the Hill saturation factor $s(\Pi)$ calibrated in Ref.~\cite{paper6}:
+\begin{align}
+  s(\Pi) &= \frac{\Pi^k}{\Pi^k + \Pi_c^k}, \quad \Pi_c = 2.222,\; k = 0.450, \label{eq:hill}\\
+  \dot{a}_{\rm prior} &= \dot{a}_{\rm air}\left(\frac{\dot{a}_{\rm H_2,sat}}{\dot{a}_{\rm air}}\right)^{s(\Pi)}, \label{eq:prior}
+\end{align}
+where $\dot{a}_{\rm H_2,sat}=\max\{\dot{a}_{\rm air},\min(g_1,g_2)\}$ incorporates Abel--Noble fugacity $f_{\mathrm{H}_2}=p_{\mathrm{H}_2}\exp[b_{\rm AN}p_{\mathrm{H}_2}/(R_g T)]$ ($b_{\rm AN}=1.584\times 10^{-5}\,\mathrm{m}^3/\mathrm{mol}$) in the low-$\dk$ branch $g_1\propto \sqrt{f_{\mathrm{H}_2}/211}$. In the diffusion-starved ($f_{\rm eff}\to\infty$, $\Pi\to 0$) or zero-pressure ($p_{\mathrm{H}_2}\to 0$) limit, Eq.~\eqref{eq:prior} recovers the exact in-air baseline identically.
+
+\subsection{Exact Cholesky residual Gaussian process}
+Let $\mathcal{D}=\{(\mathbf{x}_i, y_i)\}_{i=1}^{N}$ denote the $N=65$ real sub-pixel digitized NIST experimental observations ($y_i = \log_{10}(\dd a/\dd N)_i$ in mm/cycle): 38 API~5L~X52 points (modern and vintage steel in $5.5$~MPa $\mathrm{H}_2$ at $1$~Hz and ambient air~\cite{slifka2012}) and 27 API~5L~X70 points ($5.5$~MPa $\mathrm{H}_2$ at $1$~Hz and $0.1$~Hz, plus air~\cite{drexler2017}). Rather than regressing $y$ directly, the Physics-Informed Residual GP (PI-GP) models the latent log-rate discrepancy $r(\mathbf{x}) = y(\mathbf{x}) - m_{\rm phys}(\mathbf{x})$ as a zero-mean Gaussian process~\cite{rasmussen,kennedy2001}:
+\begin{equation}
+  r(\mathbf{x}) \sim \mathcal{GP}\!\big(0,\; k_{\rm M52}(\mathbf{x},\mathbf{x}')\big),
+  \qquad
+  y_i = m_{\rm phys}(\mathbf{x}_i) + r(\mathbf{x}_i) + \varepsilon_i,
+  \label{eq:pigp}
+\end{equation}
+with $\varepsilon_i\sim\mathcal{N}(0,\sigma_n^2)$ representing experimental aleatoric scatter and an anisotropic automatic-relevance-determination (ARD) Mat\'ern-5/2 covariance kernel on standardized features $\tilde{\mathbf{x}}$:
+\begin{equation}
+  k_{\rm M52}(\tilde{\mathbf{x}},\tilde{\mathbf{x}}')
+  = \sigma_f^2\!\left(1 + \sqrt{5}\rho + \frac{5}{3}\rho^2\right)\exp(-\sqrt{5}\rho),
+  \label{eq:matern}
+\end{equation}
+where $\rho = \sqrt{\sum_{j=1}^{4}(\tilde{x}_j-\tilde{x}'_j)^2/\ell_j^2}$. Hyperparameters $\boldsymbol{\theta}=(\ell_1,\ldots,\ell_4,\sigma_f,\sigma_n)$ are estimated by multi-start L-BFGS-B minimization of the exact negative log marginal likelihood via Cholesky factorization $\mathbf{L}\mathbf{L}^\top = \mathbf{K} + \sigma_n^2\mathbf{I}$:
+\begin{equation}
+  -\ln p(\mathbf{r}\mid \mathbf{X},\boldsymbol{\theta})
+  = \frac{1}{2}\mathbf{r}^\top(\mathbf{K}+\sigma_n^2\mathbf{I})^{-1}\mathbf{r}
+  + \sum_{i=1}^{N}\ln L_{ii} + \frac{N}{2}\ln(2\pi).
+  \label{eq:nlml}
+\end{equation}
+
+At any query point $\mathbf{x}_*$, the closed-form predictive distribution $p(y_*\mid \mathbf{x}_*,\mathcal{D})=\mathcal{N}(\mu_*,\sigma_{\rm tot}^2)$ cleanly decomposes predictive variance into epistemic surrogate uncertainty and aleatoric experimental noise:
+\begin{align}
+  \mu_* &= m_{\rm phys}(\mathbf{x}_*) + \mathbf{k}_*^\top\boldsymbol{\alpha}, \label{eq:gpmean}\\
+  \sigma_{\rm epi}^2(\mathbf{x}_*) &= \sigma_f^2 - \|\mathbf{L}^{-1}\mathbf{k}_*\|_2^2, \qquad
+  \sigma_{\rm tot}^2(\mathbf{x}_*) = \sigma_{\rm epi}^2(\mathbf{x}_*) + \sigma_n^2, \label{eq:gpvar}
+\end{align}
+with $\boldsymbol{\alpha} = (\mathbf{K}+\sigma_n^2\mathbf{I})^{-1}\mathbf{r}$. Crucially, far outside the laboratory training hull ($\mathbf{k}_*\to\mathbf{0}$), a black-box GP reverts toward the global sample mean (violating Paris-law monotonicity), whereas Eq.~\eqref{eq:gpmean} smoothly reverts to the thermodynamically grounded physics prior $m_{\rm phys}(\mathbf{x}_*)$ while $\sigma_{\rm epi}(\mathbf{x}_*)$ expands smoothly to $\sigma_f$ to flag extrapolation uncertainty. For large-scale GPU deployments, our companion repository also implements an $M$-member PyTorch heteroscedastic Physics-Informed Residual Deep Ensemble (\texttt{src/pinn\_ensemble.py})~\cite{lakshminarayanan} trained with Gaussian negative log-likelihood on the same residual $r(\mathbf{x})$.
+
+\section{Frailty-aware Bayesian digital twin}
+\subsection{Pipeline fracture mechanics and limit state}
+We consider an external axial semi-elliptical surface flaw of depth $a$ and surface length $2c$ in a 24-inch API~5L~X65 transmission pipe ($D=610$~mm, wall thickness $t=15.9$~mm, $p_{\max}=10$~MPa, $p_{\min}=5$~MPa, $R=0.5$, reference hoop stress $\sigma_h=p_{\max}D/(2t)=191.82$~MPa, $1,460$ pressure swings/year at diurnal ramp rate $f_{\rm eff}=4.63\times 10^{-5}$~Hz), directly matching the benchmark geometry of Ref.~\cite{paper3}. Stress-intensity factors $(K_a,K_c)$ follow the Newman--Raju surface-crack polynomial~\cite{nr} multiplied by the Folias/Kiefner bulging factor $M_s$~\cite{kiefner}. Two-axis fatigue growth integrates
+\begin{equation}
+  \frac{\dd a}{\dd N} = X_C\,\dot{a}\big((1-R)K_a\big),
+  \qquad
+  \frac{\dd c}{\dd N} = X_C\,\dot{a}\big((1-R)K_c\big)
+  \label{eq:twoaxis}
+\end{equation}
+via Heun's method, where $X_C = \exp(\ln X_C)$ is the specimen-specific lognormal rate multiplier ($\ln X_C\sim\mathcal{N}(0,0.35^2)$). Failure is defined by the BS~7910 Option~1 FAD~\cite{bs} or the $0.8t$ ligament limit:
+\begin{align}
+  g_{\rm lim}(a,c,K_{\rm mat},\sigma_y)
+  = \min\!\Big\{
+    &f_{\rm FAD}(L_r) - K_a/K_{\rm mat},\nonumber\\
+    &1 - L_r/L_{r,\max},\;
+    0.8 - a/t
+  \Big\} \le 0,
+  \label{eq:fad}
+\end{align}
+with $L_r=\sigma_h M_s/\sigma_y$, $\eta=\min(207/\sigma_y,0.6)$, $L_{r,\max}=(1+531/448)/2\simeq 1.093$, and BS~7910 curve
+\begin{equation}
+  f_{\rm FAD}(L_r) = \frac{0.3+0.7\exp(-\eta L_r^6)}{\sqrt{1+0.5L_r^2}}.
+  \label{eq:fadcurve}
+\end{equation}
+
+\subsection{Persistent NDT frailty and Sequential Monte Carlo filtering}
+In-line EMAT inspection exhibits both size-dependent detection probability and noisy depth sizing. Extending the 2D EMAT detection surface of Ref.~\cite{paper3} ($a_*=0.20t=3.18$~mm, $L_*=40$~mm, $s=0.4$, $z=1.2816$, giving $81\%$ joint detection at reference size) with a persistent flaw-level log-odds frailty shift $\eta_{\rm pod}\sim\mathcal{N}(0,\sigma_\eta^2)$ motivated by Ref.~\cite{paper1} yields
+\begin{align}
+  p_{\rm det}(a,2c;\eta_{\rm pod})
+  ={}&\Phi\!\left(\frac{\ln(a/a_*)}{s}+z+\eta_{\rm pod}\right)\nonumber\\
+  &\times \Phi\!\left(\frac{\ln(2c/L_*)}{s}+z+\eta_{\rm pod}\right).
+  \label{eq:podfrailty}
+\end{align}
+Negative $\eta_{\rm pod}$ represents a persistently hard-to-detect anomaly (e.g., tight crack closure, unfavorable orientation, or liftoff interference) that tends to escape repeated visits. Conditional on detection, the measured depth follows $\hat{a}_k = a_k - \delta_{\rm under} + \varepsilon_k$ with $\varepsilon_k\sim\mathcal{N}(0,\sigma_e^2)$, $\sigma_e=0.20t/\Phi^{-1}(0.90)\simeq 2.48$~mm~\cite{rosen}, and optional systematic undercall bias $\delta_{\rm under}\ge 0$ motivated by the Battelle/PHMSA EMAT pull tests~\cite{phmsa}.
+
+To track the latent state $\mathbf{z}_t = (a_t, c_t, \ln X_C, \eta_{\rm pod}, K_{\rm mat}, \sigma_y)$ online, the digital twin evolves a weighted Sequential Monte Carlo (SMC) particle cloud $\{(w_t^{(j)},\mathbf{z}_t^{(j)})\}_{j=1}^{M}$ ($M=2,048$)~\cite{doucet,gordon,kapteyn2021}. Between inspections, particles propagate via Eq.~\eqref{eq:twoaxis} driven by the PI-GP surrogate. At each inspection time $t_k$ with observation $o_k$, log-weights update via Bayes' rule:
+\begin{equation}
+  \ln w_{t_k}^{(j)} \leftarrow \ln w_{t_k^-}^{(j)} + \Delta\ell_k^{(j)},
+  \label{eq:pfupdate}
+\end{equation}
+where $\Delta\ell_k^{(j)} = \ln(1 - p_{\rm det}^{(j)})$ on a missed scan and, upon detection,
+\begin{equation}
+  \Delta\ell_k^{(j)} = \ln p_{\rm det}^{(j)}
+  + \ln\mathcal{N}\!\big(\hat{a}_k \mid a_{t_k}^{(j)},\sigma_e^2\big)
+  + \ln\mathcal{N}\!\big(\hat{c}_k \mid c_{t_k}^{(j)},\sigma_c^2\big).
+  \label{eq:pfdet}
+\end{equation}
+Particles already satisfying $g_{\rm lim}\le 0$ are penalized by survival conditioning. Whenever the effective sample size $\mathrm{ESS}=1/\sum_j (w_t^{(j)})^2 < M/2$, low-variance systematic resampling with gentle Liu--West regularization ($\sigma_{\ln X_C}=0.02$, $\sigma_{\eta}=0.03$) prevents particle degeneracy~\cite{liuwest}.
+
+Notice the critical structural insight embedded in Eq.~\eqref{eq:pfupdate}: under a \emph{naive independent} digital twin ($\sigma_\eta=0$, $\eta_{\rm pod}\equiv 0$), repeated missed inspections drive $\prod_k(1-p_{\rm det}(a_{t_k}))$ sharply downward for large $a$, forcing the posterior onto tiny flaws and creating false confidence. Under the \emph{frailty-aware} digital twin ($\sigma_\eta>0$), repeated misses shift posterior mass simultaneously toward smaller $a$ \emph{and} toward negative $\eta_{\rm pod}$, preserving realistic upper-tail crack depth and 1-year failure risk $P_{f,1}(t)=\sum_j w_t^{(j)}\mathbf{1}_{\{T^{(j)}\in(t,t+1]\}}$ alongside posterior remaining useful life (RUL) quantiles.
+
+\section{Adaptive POMDP planner and Value of Information}
+We cast 40-year asset integrity management on a half-year decision grid ($\Delta t=0.5$~yr, $H=40$~yr) as a risk-constrained POMDP over belief states $b_t=p(\mathbf{z}_t\mid \mathcal{D}_{1:t})$ with action set $\mathcal{A}=\{\text{WAIT}, \text{INSPECT}, \text{DERATE}, \text{REPAIR}\}$~\cite{sondik,bismut,morato}. Normalized industrial lifecycle costs are measured in units of one EMAT in-line inspection run ($C_{\rm insp}=1.0$, roughly \$150k--\$300k per pipeline segment): excavation and permanent sleeve/cutout repair costs $C_{\rm rep}=3.5$, a 20\% operating-pressure derating incurs $C_{\rm der}=2.0$/yr in throughput loss, and a critical limit/loss-of-containment event carries consequence cost $C_{\rm fail}=500.0$ (varied across $C_{\rm fail}\in[250,1000]$ and $C_{\rm rep}\in[2.0,6.0]$ in sensitivity analysis).
+
+For apples-to-apples industrial benchmarking, we compare six policies on the exact same hidden flaw realizations and inspection random draws (common random numbers, $N_{\rm assets}=10,000$):
+\begin{itemize}
+  \item \textbf{Fixed open-loop baselines (Paper~3):} Periodic 2-year ($K=19$) and nonperiodic Pareto~14 schedules applying a realistic EMAT sizing cutoff $d_{\rm acc}=3.0$~mm ($\approx 19\%$ wall, repairing whenever raw $\hat{a}_k\ge 3.0$~mm), plus Periodic 2-year (Repair-All, $d_{\rm acc}=0$) as the zero-threshold upper reference.
+  \item \textbf{Adaptive POMDP (Frailty-Aware):} Maintains per-asset Bayesian belief $(b_a, b_{\sigma}, b_{X_C}, n_{\rm miss})$, repairs proactively when the upper credible depth $b_a + 0.65\,b_\sigma \ge 2.4$~mm (or raw $\hat{a}_k\ge 2.4$~mm), monitors detected sub-threshold flaws tightly at RUL-derived intervals $[0.5,2.5]$~yr, and widens clean-scan intervals cautiously from $1.5$ to at most $4.0$~yr to respect persistent frailty.
+  \item \textbf{Adaptive POMDP (VoI + Derate):} Raises the repair trigger to $2.8$~mm and deploys 20\% pressure derating when $b_a\ge 1.9$~mm to slow crack growth before committing to excavation.
+  \item \textbf{Adaptive POMDP (Naive Independent):} Identical to the Frailty-Aware POMDP except it assumes independent visits ($\sigma_\eta=0$), shrinking belief depth aggressively after clean scans and stretching intervals up to $9.0$~yr.
+\end{itemize}
+
+The paired Value of Information (VoI) relative to fixed two-year periodic inspection is estimated with low Monte Carlo variance via
+\begin{equation}
+  \widehat{\mathrm{VoI}} = \frac{1}{N_{\rm assets}}\sum_{i=1}^{N_{\rm assets}}\big(J_i^{\rm fixed,2y} - J_i^{\rm POMDP}\big),
+  \label{eq:voi}
+\end{equation}
+where $J_i = C_{\rm insp}N_{{\rm insp},i} + C_{\rm rep}N_{{\rm rep},i} + C_{\rm der}T_{{\rm der},i} + C_{\rm fail}\mathbf{1}_{\{\text{fail}_i<40\}}$ is the realized 40-year total cost on asset $i$.
+
+\section{Results and discussion}
+\subsection{Surrogate accuracy, OOD generalization, and latency}
+Table~\ref{tab:surrogate} and Fig.~\ref{fig:surrogate} summarize the head-to-head comparison between the Physics-Informed Residual GP (PI-GP) and a purely data-driven Black-Box GP across all 65 NIST API~5L~X52 and X70 observations.
+
+\begin{table}[!tb]
+\footnotesize\setlength{\tabcolsep}{1.8pt}
+\caption{Surrogate accuracy ($\log_{10}\dd a/\dd N$ RMSE) and 95\% predictive interval coverage (PICP) on 65 real NIST API~5L~X52 and X70 points across five-fold interpolation, high-$\dk$ extrapolation ($\dk\le 18\to >21\ku$), and blind multi-grade transfer (X52$\to$X70).}\label{tab:surrogate}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Model&CV&PICP&OOD&X52$\to$X70&OOD CI\\\midrule
+PI-GP (ours)&0.057&0.877&\textbf{0.243}&\textbf{0.204}&1.000\\
+Black-Box GP&0.046&0.908&0.352&0.697&1.000\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\fig{fig1_surrogate_uq}{Physics-informed multi-fidelity GP vs.\ black-box GP on real NIST API~5L~X52 and X70 experimental data. (a) Out-of-distribution extrapolation on X52 ($5.5$~MPa, $1$~Hz) trained solely on $\dk\le 18\ku$: the black-box GP bends downward non-physically as it reverts to the global mean, whereas the PI-GP smoothly follows the Paper~6 physics prior with calibrated 95\% uncertainty bands. (b) RMSE across five-fold interpolation, high-$\dk$ extrapolation, and blind X52-to-X70 steel-grade transfer.}{fig:surrogate}
+
+Two striking conclusions emerge. First, on randomized five-fold cross-validation inside the training hull, both models achieve nearly identical low error ($0.057$ vs.\ $0.046$ in $\log_{10}\dd a/\dd N$), illustrating why standard random-split CV alone can mask catastrophic ML fragility in fracture mechanics. Second, the moment the model leaves the training convex hull, physics guidance becomes decisive: on high-$\dk$ extrapolation ($\dk\le 18\to >21\ku$), the black-box GP turns downward toward the global mean (Fig.~\ref{fig:surrogate}a), inflating RMSE to $0.352$, whereas the PI-GP follows the Damk\"ohler prior cleanly and cuts error by \textbf{31\%} ($0.243$). On blind multi-grade transfer (trained solely on API~5L~X52 and tested untouched on API~5L~X70), the black-box GP degrades to $0.697$ (nearly a factor-of-five rate error), whereas the PI-GP achieves $0.204$---a \textbf{71\% error reduction} ($3.4\times$ improvement) with 100\% 95\% CI coverage.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Measured single-CPU wall-clock execution latency of the Digital Twin components (NumPy/SciPy, 10-run average).}\label{tab:runtime}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Component&Latency (ms)&Role\\\midrule
+PI-GP (10,000 queries)&40.19&Exact mean + $\sigma_{\rm epi},\sigma_{\rm ale}$\\
+PI-GP (single query)&0.004&$\sim 10^7\times$ faster than 2D FEM\\
+SMC Twin (2,048 particles)&12.87&1-yr propagate + Bayes + risk\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:runtime} confirms real-time deployability: exact Cholesky PI-GP evaluation takes $40.19$~ms for 10,000 queries ($4\,\mu\mathrm{s}$ per query, over $10^7\times$ faster than a coupled 2D FEniCSx C(T) run~\cite{paper6}), and a full 1-year Bayesian Particle Filter cycle with 2,048 particles (propagation, likelihood update, resampling, and 1-year risk lookahead) completes in $12.87$~ms.
+
+\subsection{Live Bayesian tracking and frailty early warning}
+Fig.~\ref{fig:tracking} tracks a hidden, persistently hard-to-detect fast-growing flaw ($a_0=2.9$~mm, $X_C=1.45$, $\eta_{\rm true}=-1.6$) that escapes EMAT inspection at years $0, 2$, and $4$ before producing noisy detections at years $6$ and $8$. After three consecutive missed scans (year 4), the naive independent filter shrinks its 95th-percentile depth estimate down to $2.78$~mm and reports a 1-year failure risk of only $0.08$ per 1,000---an order of magnitude below the $1.0$ per 1,000 warning limit. In contrast, the frailty-aware digital twin shifts its posterior frailty expectation downward to $\mathbb{E}[\eta_{\rm pod}]=-0.47$ (Fig.~\ref{fig:tracking}b inset), retains a conservative 95th-percentile depth of $3.30$~mm, and triggers an early-warning risk exceedance ($>1.0$ per 1,000) as early as year 2---four full years before the first physical EMAT detection. Once detections arrive at years 6 and 8, both filters pull rapidly upward toward the true trajectory, with the frailty-aware posterior 95th percentile bracketing the true crack through $0.8t$ limit exceedance at year 10.
+
+\fig{fig2_digital_twin_tracking}{Real-time 2,048-particle Bayesian Digital Twin tracking of a hidden hard-to-detect flaw ($a_0=2.9$~mm, $X_C=1.45$, $\eta_{\rm true}=-1.6$) with missed EMAT scans at years 0, 2, 4 and noisy detections at years 6, 8. (a) Posterior median and 90\% credible interval of crack depth $a_t$ versus hidden truth. (b) Predicted 1-year failure risk showing early warning from the frailty-aware twin as posterior frailty $\mathbb{E}[\eta]$ shifts negative (inset).}{fig:tracking}
+
+\subsection{Closed-loop POMDP performance and Value of Information}
+Table~\ref{tab:pomdp} and Fig.~\ref{fig:pomdp} present the 10,000-asset paired common-random-numbers benchmark comparing Paper~3's open-loop fixed schedules against the closed-loop adaptive POMDP policies under nominal independence, persistent NDT frailty ($\sigma_\eta=1.0$), and combined frailty plus $-10\%$ EMAT wall undercall bias.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{10,000-asset paired 40-year lifecycle benchmark (common random numbers, $C_{\rm insp}=1.0$, $C_{\rm rep}=3.5$, $C_{\rm der}=2.0$/yr, $C_{\rm fail}=500$). Savings (\%) are relative to Fixed Periodic 2y ($d_{\rm acc}=3$~mm).}\label{tab:pomdp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy&Visits&$C_{40}$ (/1k)&Cost&Saving\\\midrule
+\multicolumn{5}{l}{\emph{Nominal independence ($\sigma_\eta=0$, zero undercall)}}\\
+Fixed: Periodic 2y (3 mm)&10.54&14.6&20.12&0.0\%\\
+Fixed: Pareto 14 (3 mm)&8.98&13.1&17.64&+12.3\%\\
+Fixed: Periodic 2y (all)&8.00&2.3&11.82&+41.3\%\\
+\textbf{POMDP (Frailty-Aware)}&\textbf{7.12}&\textbf{6.2}&\textbf{12.55}&\textbf{+37.6\%}\\
+POMDP (VoI + Derate)&8.24&7.1&16.31&+19.0\%\\
+POMDP (Naive Indep.)&4.63&30.7&21.98&$-9.2\%$\\\midrule
+\multicolumn{5}{l}{\emph{Persistent NDT frailty ($\sigma_\eta=1.0$, zero undercall)}}\\
+Fixed: Periodic 2y (3 mm)&10.34&54.1&39.56&0.0\%\\
+Fixed: Pareto 14 (3 mm)&8.80&51.5&36.58&+7.5\%\\
+Fixed: Periodic 2y (all)&8.27&36.5&28.98&+26.7\%\\
+\textbf{POMDP (Frailty-Aware)}&\textbf{6.75}&\textbf{52.3}&\textbf{35.08}&\textbf{+11.3\%}\\
+POMDP (VoI + Derate)&7.85&55.0&39.79&$-0.6\%$\\
+POMDP (Naive Indep.)&4.38&81.4&46.99&$-18.8\%$\\\midrule
+\multicolumn{5}{l}{\emph{Frailty ($\sigma_\eta=0.5$) + EMAT $-10\%$ wall undercall}}\\
+Fixed: Periodic 2y (3 mm)&12.13&47.8&37.99&0.0\%\\
+Fixed: Pareto 14 (3 mm)&10.28&51.1&37.58&+1.1\%\\
+Fixed: Periodic 2y (all)&8.14&10.3&15.90&+58.1\%\\
+\textbf{POMDP (Frailty-Aware)}&\textbf{7.99}&\textbf{24.6}&\textbf{22.42}&\textbf{+41.0\%}\\
+POMDP (VoI + Derate)&9.89&34.1&32.02&+15.7\%\\
+POMDP (Naive Indep.)&4.97&60.6&37.08&+2.4\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\fig{fig3_pomdp_benchmark}{Closed-loop adaptive POMDP vs.\ Paper~3 fixed open-loop schedules on 10,000 paired 40-year X65 assets under nominal independence ($d_{\rm acc}=3$~mm EMAT sizing threshold, plus zero-cutoff repair-all baseline). (a) Expected 40-year lifecycle cost decomposition into inspection, repair, derating, and failure consequence. (b) Trade-off between mean inspection visits per asset and 40-year failure probability.}{fig:pomdp}
+
+Three central findings stand out clearly in Table~\ref{tab:pomdp} and Figs.~\ref{fig:pomdp}--\ref{fig:stress}:
+\begin{enumerate}
+  \item \textbf{Substantial positive Value of Information under realistic EMAT sizing:} Under a standard $3$~mm EMAT repair cutoff, open-loop Periodic 2-year inspection averages $10.54$ runs per asset and incurs $C_{40}=14.6$ per 1,000 ($J=20.12$). Paper~3's open-loop Pareto~14 schedule reduces cost by $12.3\%$ ($J=17.64$, $8.98$ runs). Closing the loop with the \textbf{Frailty-Aware POMDP} simultaneously cuts mean visits by \textbf{32\%} ($7.12$), slashes 40-year failures by \textbf{58\%} ($6.2$ per 1,000), and lowers expected total cost to $12.55$---a \textbf{37.6\% lifecycle cost saving} ($\widehat{\mathrm{VoI}}=7.57$ EMAT-run units per asset) and \textbf{29\% cheaper than optimal open-loop Pareto~14}. Notably, the repair-all reference ($d_{\rm acc}=0$) yields even lower cost here only because our single-flaw cohort assumes every detected indication is an active growing crack with no benign non-crack false calls; in real pipelines where false calls and benign laminations dominate, unconditional excavation is infeasible.
+  \item \textbf{Naive independent AI planners fail catastrophically under NDT frailty:} Because the Naive Independent POMDP shrinks its belief aggressively after clean scans and widens intervals up to 9 years, its failure probability explodes $5\times$ nominally ($30.7$ vs.\ $6.2$ per 1,000) and climbs to \textbf{$81.4$ per 1,000} under $\sigma_\eta=1.0$ persistent frailty ($J=46.99$, \textbf{18.8\% worse than simple periodic 2-year inspection}). Embedding Paper~1's persistent frailty awareness inside the digital twin completely eliminates this failure trap ($C_{40}=52.3$, $6.75$ visits, $11.3\%$ cost savings even at severe $\sigma_\eta=1.0$).
+  \item \textbf{Resilience to systematic EMAT undercall:} Under $-10\%$ wall undercall bias ($\sigma_\eta=0.5$), raw-threshold fixed schedules delay repair until cracks grow dangerously deep ($C_{40}=47.8$--$51.1$ per 1,000). Because the Frailty-Aware POMDP repairs on posterior upper credible depth and tightens intervals around sub-threshold detections, it \textbf{halves 40-year failures} ($24.6$ vs.\ $47.8$ per 1,000) while cutting lifecycle cost by \textbf{41.0\%} ($22.42$ vs.\ $37.99$). By contrast, adding 20\% pressure derating (VoI + Derate) reduces failure slightly vs.\ fixed plans but incurs high throughput penalty ($C_{\rm der}=2.0$/yr), making proactive repair economically superior to prolonged derating at baseline gas-revenue costs.
+\end{enumerate}
+
+\fig{fig4_frailty_and_bias_stress}{Robustness stress test across nominal independence, persistent NDT frailty ($\sigma_\eta=1.0$, Paper~1), and combined frailty plus $-10\%$ EMAT wall undercall bias (Paper~3) on 10,000 paired 40-year assets. (a) 40-year failure probability per 1,000 assets. (b) Expected total lifecycle cost in EMAT-run units.}{fig:stress}
+
+\subsection{Sensitivity across industrial cost structures}
+To verify that the positive Value of Information is not an artifact of a single cost weighting, Table~\ref{tab:costsens} evaluates five consequence-to-repair cost regimes on 5,000 paired assets ($\sigma_\eta=0.5$, $-5\%$ undercall). Across every tested regime---whether failure consequence is halved ($C_{\rm fail}=250$) or doubled ($C_{\rm fail}=1,000$), and whether excavation repair is inexpensive ($C_{\rm rep}=2.0$) or costly ($C_{\rm rep}=6.0$)---the Frailty-Aware POMDP delivers \textbf{31.7\%--35.7\%} savings over Periodic 2-year inspection and \textbf{27.0\%--35.0\%} savings over open-loop Pareto~14, while consistently cutting 40-year failures from $34.8$ to $21.2$ per 1,000. Conversely, the Naive Independent POMDP suffers $55.8$ failures per 1,000 and loses money relative to simple periodic inspection whenever $C_{\rm fail}\ge 500$.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Lifecycle cost sensitivity across five industrial cost structures on 5,000 paired assets ($\sigma_\eta=0.5$, $-5\%$ EMAT undercall; $C_{40}=34.8$, $21.2$, and $55.8$ per 1,000 for Periodic 2y, Frailty POMDP, and Naive POMDP).}\label{tab:costsens}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Cost regime&2y&Par.\ 14&Frailty&Naive&Save vs.\ 2y\\\midrule
+Low failure ($C_f=250$)&21.97&20.57&\textbf{15.01}&20.55&+31.7\%\\
+Baseline ($C_f=500,C_r=3.5$)&30.67&29.57&\textbf{20.31}&34.50&+33.8\%\\
+High conseq.\ ($C_f=1000$)&48.07&47.57&\textbf{30.91}&62.40&+35.7\%\\
+Low repair ($C_r=2.0$)&29.76&28.73&\textbf{19.36}&33.69&+34.9\%\\
+High repair ($C_r=6.0$)&32.19&30.96&\textbf{21.89}&35.85&+32.0\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Limitations, deployment, and conclusions}
+\subsection{Modeling limitations and extensions}
+Four modeling boundaries merit explicit note. First, our closed-loop cohort tracks single isolated axial flaws without new in-service flaw nucleation or benign non-crack false calls; incorporating false-call excavation penalties would further widen the economic advantage of selective POMDP repair over unconditional repair-all policies, whereas ongoing flaw arrival would cap late-life clean-scan gap widening~\cite{paper3}. Second, the PI-GP surrogate is trained on $5.5$~MPa NIST X52 and X70 compact-tension data and transferred to $10$~MPa X65 via the Abel--Noble fugacity prior; adding multi-pressure X65 and weld/HAZ datasets directly into $\mathcal{D}$ will shrink epistemic variance across service pressures. Third, our belief-space POMDP uses an interpretable, auditable parametric policy class rather than unconstrained black-box deep reinforcement learning, which aids regulatory certification under ASME~B31.12 and DNV-RP-C210 while leaving room for value-iteration or policy-gradient refinement over multi-segment pipeline networks~\cite{morato,andriotis}. Fourth, to facilitate immediate industrial evaluation and reproducibility, the companion repository packages the full engine alongside a containerized Streamlit interactive digital twin dashboard (\texttt{app.py}, \texttt{Dockerfile}) and a Google Colab GPU runner comparing the PI-GP against a PyTorch Physics-Informed Residual Deep Ensemble.
+
+\subsection{Conclusions}
+We have presented an end-to-end physics-informed surrogate digital twin and frailty-aware adaptive POMDP framework for hydrogen pipeline fatigue integrity. Embedding Paper~6's Damk\"ohler Modified Paris' Law into an exact Cholesky residual Gaussian process trained on 65 real NIST X52 and X70 observations cuts high-$\dk$ extrapolation error by 31\% and blind X52-to-X70 transfer error by 71\% relative to a black-box GP at $4\,\mu\mathrm{s}$ per query. Coupling this surrogate with a $12.9$~ms frailty-aware Sequential Monte Carlo particle filter and closed-loop POMDP scheduling cuts inspection visits by 32\%, slashes 40-year failures by 58\%, and lowers expected lifecycle cost by 37.6\% nominally (and 41.0\% under combined frailty and $-10\%$ EMAT undercall bias), while remaining robust across all tested consequence-to-repair cost ratios (31.7\%--35.7\% savings). Most importantly, ignoring persistent flaw-level detectability frailty inside an adaptive AI planner leads to severe overconfidence and higher failure rates than simple periodic schedules---demonstrating that physics-grounded surrogates and heterogeneity-aware Bayesian updating must be co-designed for trustworthy industrial digital twins.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kingsley C. Nwokebirinwa:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+\textbf{Dirk Peschka:} Conceptualization, Methodology, Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+All source code, digitized NIST API~5L~X52/X70 datasets, automated unit tests, experiment scripts, Streamlit digital twin dashboard, Dockerfile, and Google Colab GPU runner notebook are publicly available at \url{https://github.com/kingsleynwoke/h2-digital-twin-pomdp}.
+
+\begingroup\raggedright\fontsize{9}{10.25}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt}\setlength{\parsep}{0pt}
+\bibitem{asme3112} American Society of Mechanical Engineers. ASME B31.12-2023: Hydrogen Piping and Pipelines. ASME, New York, 2023.
+\bibitem{slifka} Slifka AJ, Drexler ES, Amaro RL, Hayden LE, Stalheim DG, Lauria DS, Hrabe NW. Fatigue measurement of pipeline steels for the application of transporting gaseous hydrogen. J Press Vessel Technol 2018, 140, 011407. \doi{10.1115/1.4038594}.
+\bibitem{ronevich} Ronevich JA, Somerday BP, San Marchi CW. Effects of microstructure banding on hydrogen assisted fatigue crack growth in X65 pipeline steels. Int J Fatigue 2016, 82, 497--504. \doi{10.1016/j.ijfatigue.2015.09.004}.
+\bibitem{amaro} Amaro RL, Rustagi N, Findley KO, Drexler ES, Slifka AJ. Modeling the fatigue crack growth of X100 pipeline steel in gaseous hydrogen. Int J Fatigue 2014, 59, 262--271. \doi{10.1016/j.ijfatigue.2013.08.010}.
+\bibitem{drexler} Drexler ES, Slifka AJ, Amaro RL, Sowards JW, Connolly MJ, Martin ML, Lauria DS. Fatigue testing of pipeline welds and heat-affected zones in pressurized hydrogen gas. J Res Natl Inst Stand Technol 2019, 124, 124008. \doi{10.6028/jres.124.008}.
+\bibitem{san} San Marchi C, Ronevich J, Bortot P, Wada Y, Felbaum J, Rana M. Technical basis for proposed master curve for fatigue crack growth of ferritic steels in high-pressure gaseous hydrogen in ASME Section VIII-3 code. ASME PVP Conference, 2019, PVP2019-93907.
+\bibitem{bortot} Bortot P, Ortolani M, San Marchi C, Ronevich J. Effect of hydrogen partial pressure on fatigue crack growth rates of low alloy, quenched and tempered steels. ASME PVP Conference, 2023, PVP2023-106417.
+\bibitem{maljaars} Maljaars J, Leander J, Nussbaumer A, S{\o}rensen JD, Straub D. Models and methods for probabilistic safety assessment of steel structures subject to fatigue. Struct Saf 2025, 113, 102446. \doi{10.1016/j.strusafe.2024.102446}.
+\bibitem{straub2005} Straub D, Faber MH. Risk based inspection planning for structural systems. Struct Saf 2005, 27, 335--355. \doi{10.1016/j.strusafe.2005.04.001}.
+\bibitem{dnvc210} DNV. DNV-RP-C210: Probabilistic methods for planning of inspection for fatigue cracks in offshore structures. DNV, Oslo, 2021.
+\bibitem{paper6} Nwokebirinwa KC, Peschka D. Coupled chemo-elastoplastic phase-field modeling of frequency-dependent hydrogen-assisted fatigue crack growth in API 5L pipeline steels: mechanism decomposition and physics-derived Modified Paris' Law. Submitted to Eng Fract Mech, 2026; code at \url{https://github.com/kingsleynwoke/h2-phasefield-paris}.
+\bibitem{paper2} Nwokebirinwa KC, Peschka D. Fatigue history after a switch from air to hydrogen in phase-field models of fracture. Companion manuscript, 2026; code at \url{https://github.com/kingsleynwoke/h2fatigue-threshold}.
+\bibitem{paper1} Nwokebirinwa KC, Peschka D. What repeated inspections reveal about missed flaws and the bounds on failure probability. Companion manuscript, 2026; code at \url{https://github.com/kingsleynwoke/repeated-inspection-bounds}.
+\bibitem{paper3} Nwokebirinwa KC, Peschka D. Minimum inspection counts under rolling annual risk limits for hydrogen pipelines. Companion manuscript, 2026; code at \url{https://github.com/kingsleynwoke/hydrogen-inspection-windows}.
+\bibitem{phmsa} O'Brian JM. Interim report for Phase II, Task 2 of the comprehensive study to understand longitudinal ERW seam failures. Battelle Memorial Institute for US DOT PHMSA, DTPH56-11-T-000003, 2017.
+\bibitem{karniadakis} Karniadakis GE, Kevrekidis IG, Lu L, Perdikaris P, Wang S, Yang L. Physics-informed machine learning. Nat Rev Phys 2021, 3, 422--440. \doi{10.1038/s42254-021-00314-5}.
+\bibitem{raissi} Raissi M, Perdikaris P, Karniadakis GE. Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. J Comput Phys 2019, 378, 686--707. \doi{10.1016/j.jcp.2018.10.045}.
+\bibitem{rasmussen} Rasmussen CE, Williams CKI. Gaussian Processes for Machine Learning. MIT Press, Cambridge, MA, 2006.
+\bibitem{bismut} Bismut E, Straub D. Optimal adaptive inspection and maintenance planning for deteriorating structural systems. Reliab Eng Syst Saf 2021, 215, 107891. \doi{10.1016/j.ress.2021.107891}.
+\bibitem{morato} Morato PG, Papakonstantinou KG, Andriotis CP, Nielsen JS, Rigo P. Optimal inspection and maintenance planning for deteriorating structural components through dynamic Bayesian networks and Markov decision processes. Struct Saf 2022, 94, 102140. \doi{10.1016/j.strusafe.2021.102140}.
+\bibitem{papakonstantinou} Papakonstantinou KG, Shinozuka M. Planning structural inspection and maintenance policies via dynamic programming and Markov processes. Part I: Theory. Reliab Eng Syst Saf 2014, 130, 202--213. \doi{10.1016/j.ress.2014.04.005}.
+\bibitem{andriotis} Andriotis CP, Papakonstantinou KG. Managing engineering systems with large state and action spaces through deep reinforcement learning. Reliab Eng Syst Saf 2019, 191, 106483. \doi{10.1016/j.ress.2019.04.036}.
+\bibitem{slifka2012} Slifka AJ, Drexler ES, Nanninga NE, Levy YS, McColskey JD, Amaro RL, Stevenson AE. Fatigue crack growth of two pipeline steels in a pressurized hydrogen environment. Corros Sci 2014, 78, 313--321 (NIST pub\_id 912116). \doi{10.1016/j.corsci.2013.10.014}.
+\bibitem{drexler2017} Drexler ES, Slifka AJ, Amaro RL, Lauria DS. Fatigue crack growth rates of API X70 pipeline steel in pressurized hydrogen gas. ASME Int Hydrogen Conf, 2017 (NIST pub\_id 921512).
+\bibitem{bs} British Standards Institution. BS 7910:2019: Guide to methods for assessing the acceptability of flaws in metallic structures. BSI, London, 2019.
+\bibitem{kennedy2001} Kennedy MC, O'Hagan A. Bayesian calibration of computer models. J R Stat Soc B 2001, 63, 425--464. \doi{10.1111/1467-9868.00294}.
+\bibitem{lakshminarayanan} Lakshminarayanan B, Pritzel A, Blundell C. Simple and scalable predictive uncertainty estimation using deep ensembles. Adv Neural Inf Process Syst 2017, 30, 6402--6413.
+\bibitem{nr} Newman JC Jr, Raju IS. An empirical stress-intensity factor equation for the surface crack. Eng Fract Mech 1981, 15, 185--192. \doi{10.1016/0013-7944(81)90116-8}.
+\bibitem{kiefner} Kiefner JF, Vieth PH. A modified criterion for evaluating the remaining strength of corroded pipe. Battelle, American Gas Association, final report PR-3-805, 1989.
+\bibitem{rosen} ROSEN. RoCD EMAT-C performance specification, version 2.2.0 EN, section 2.1, p.~4. NTSB public docket document 20992622.
+\bibitem{doucet} Doucet A, Godsill S, Andrieu C. On sequential Monte Carlo sampling methods for Bayesian filtering. Stat Comput 2000, 10, 197--208. \doi{10.1023/A:1008935410038}.
+\bibitem{gordon} Gordon NJ, Salmond DJ, Smith AFM. Novel approach to nonlinear/non-Gaussian Bayesian state estimation. IEE Proc F 1993, 140, 107--113. \doi{10.1049/ip-f-2.1993.0015}.
+\bibitem{kapteyn2021} Kapteyn MG, Pretorius JVR, Willcox KE. A probabilistic graphical model foundation for enabling predictive digital twins at scale. Nat Comput Sci 2021, 1, 337--347. \doi{10.1038/s43588-021-00069-0}.
+\bibitem{liuwest} Liu J, West M. Combined parameter and state estimation in simulation-based filtering. In: Sequential Monte Carlo Methods in Practice, Springer, 2001, pp.~197--223.
+\bibitem{sondik} Smallwood RD, Sondik EJ. The optimal control of partially observable Markov processes over a finite horizon. Oper Res 1973, 21, 1071--1088. \doi{10.1287/opre.21.5.1071}.
+\end{thebibliography}
+\endgroup
+\end{document}
