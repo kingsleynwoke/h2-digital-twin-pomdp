@@ -1,0 +1,31 @@
+# Digitized NIST API 5L X70 experimental FCGR data (5.5 MPa H2 & Air, R = 0.5, 1 Hz & 0.1 Hz)
+# Source: Drexler, Slifka, Amaro, Lauria, NIST Boulder (pub_id=921512, Figs. 3A & 5; ASME Int. Hydrogen Conf. 2017)
+# Gridlines calibrated to <0.5 px RMS; units: dK [MPa*sqrt(m)], da_dN [mm/cycle]
+condition,dK,da_dN
+"Air",13.01,1.201e-05
+"Air",13.93,1.522e-05
+"Air",15.16,1.975e-05
+"Air",16.32,2.503e-05
+"Air",17.39,3.325e-05
+"Air",18.92,4.214e-05
+"Air",20.37,5.870e-05
+"Air",22.17,7.438e-05
+"Air",23.62,1.252e-04
+"Air",25.17,1.443e-04
+"5.5 MPa, 1 Hz",12.94,1.664e-04
+"5.5 MPa, 1 Hz",13.93,2.937e-04
+"5.5 MPa, 1 Hz",14.84,4.715e-04
+"5.5 MPa, 1 Hz",16.06,6.569e-04
+"5.5 MPa, 1 Hz",17.39,8.727e-04
+"5.5 MPa, 1 Hz",18.53,1.159e-03
+"5.5 MPa, 1 Hz",19.95,1.540e-03
+"5.5 MPa, 1 Hz",21.59,1.999e-03
+"5.5 MPa, 0.1 Hz",12.88,1.211e-04
+"5.5 MPa, 0.1 Hz",13.9,2.600e-04
+"5.5 MPa, 0.1 Hz",14.86,4.525e-04
+"5.5 MPa, 0.1 Hz",15.74,5.075e-04
+"5.5 MPa, 0.1 Hz",17.15,6.631e-04
+"5.5 MPa, 0.1 Hz",18.51,1.176e-03
+"5.5 MPa, 0.1 Hz",19.79,1.371e-03
+"5.5 MPa, 0.1 Hz",21.06,1.826e-03
+"5.5 MPa, 0.1 Hz",21.98,2.009e-03

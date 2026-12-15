@@ -1,0 +1,42 @@
+# Digitized NIST API 5L X52 experimental FCGR data (5.5 MPa H2 & Air, R = 0.5, 1 Hz)
+# Source: Slifka, Drexler et al., NIST Boulder (pub_id=912116, Fig. 4; Int. Hydrogen Conf. 2012)
+# Gridlines calibrated to <0.4 px RMS; units: dK [MPa*sqrt(m)], da_dN [mm/cycle]
+condition,dK,da_dN
+"Air",13.08,1.287e-05
+"Air",13.9,1.460e-05
+"Air",14.64,1.710e-05
+"Air",15.66,2.166e-05
+"Air",16.65,2.419e-05
+"Air",17.64,2.922e-05
+"Air",19.05,3.531e-05
+"Air",20.19,4.545e-05
+"Air",21.53,5.850e-05
+"Air",22.96,7.770e-05
+"Air",24.96,9.097e-05
+"Air",25.61,1.000e-04
+"5.5 MPa, 1 Hz (modern)",13.0,1.371e-04
+"5.5 MPa, 1 Hz (modern)",13.81,2.744e-04
+"5.5 MPa, 1 Hz (modern)",14.64,3.882e-04
+"5.5 MPa, 1 Hz (modern)",15.61,5.156e-04
+"5.5 MPa, 1 Hz (modern)",16.65,6.849e-04
+"5.5 MPa, 1 Hz (modern)",17.87,8.541e-04
+"5.5 MPa, 1 Hz (modern)",19.05,1.134e-03
+"5.5 MPa, 1 Hz (modern)",20.19,1.507e-03
+"5.5 MPa, 1 Hz (modern)",21.67,1.555e-03
+"5.5 MPa, 1 Hz (modern)",23.11,1.939e-03
+"5.5 MPa, 1 Hz (modern)",24.8,2.419e-03
+"5.5 MPa, 1 Hz (modern)",26.79,2.922e-03
+"5.5 MPa, 1 Hz (modern)",28.21,3.531e-03
+"5.5 MPa, 1 Hz (vintage)",12.91,3.368e-05
+"5.5 MPa, 1 Hz (vintage)",13.86,6.037e-05
+"5.5 MPa, 1 Hz (vintage)",14.73,1.267e-04
+"5.5 MPa, 1 Hz (vintage)",15.61,2.200e-04
+"5.5 MPa, 1 Hz (vintage)",16.75,3.588e-04
+"5.5 MPa, 1 Hz (vintage)",17.87,5.321e-04
+"5.5 MPa, 1 Hz (vintage)",18.93,7.068e-04
+"5.5 MPa, 1 Hz (vintage)",20.19,8.815e-04
+"5.5 MPa, 1 Hz (vintage)",21.6,8.276e-04
+"5.5 MPa, 1 Hz (vintage)",23.56,1.507e-03
+"5.5 MPa, 1 Hz (vintage)",24.56,1.415e-03
+"5.5 MPa, 1 Hz (vintage)",26.45,1.764e-03
+"5.5 MPa, 1 Hz (vintage)",27.31,2.132e-03
