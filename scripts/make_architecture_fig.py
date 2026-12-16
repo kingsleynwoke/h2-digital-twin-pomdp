@@ -134,7 +134,7 @@ def draw_panel_b(ax):
 
     # Row 1
     box(0.15, 4.65, 4.70, 1.38, "1. Offline Continuum + Lab Data",
-        "2D Phase-Field Damköhler prior (Paper 6)\n+ 65 NIST API 5L X52/X70 measurements",
+        "2D Phase-Field Damköhler prior\n+ 65 NIST API 5L X52/X70 measurements",
         "#edf4f7", BLUE, BLUE)
     box(5.65, 4.65, 4.80, 1.38, "2. Physics-Informed Residual GP",
         "$y = m_{\\rm phys}(\\mathbf{x}) + r(\\mathbf{x})$ (ARD Matérn-5/2)\nMean + epistemic $\\sigma_{\\rm epi}(\\mathbf{x})$ in $5.9\\,\\mu$s",

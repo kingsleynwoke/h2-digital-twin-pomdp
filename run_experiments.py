@@ -89,7 +89,7 @@ def run_study1_surrogate():
     sub52 = df[(df["grade"] == "X52") & (df["condition"].str.contains("modern"))]
     tr_m = sub52["dK"] <= 18.0
     ax.axvspan(18.0, 34.0, color="#f2ece6", alpha=0.72, label="Extrapolation zone")
-    ax.plot(dK_grid, 10 ** prior_grid, ":", color="#677884", lw=1.2, label="Paper 6 prior")
+    ax.plot(dK_grid, 10 ** prior_grid, ":", color="#677884", lw=1.2, label="Damköhler prior")
     ax.plot(dK_grid, 10 ** mu_pi, "-", color=BLUE, lw=1.8, label="PI-GP (+95% CI)")
     ax.fill_between(dK_grid, 10 ** (mu_pi - 1.96 * sd_pi), 10 ** (mu_pi + 1.96 * sd_pi), color=BLUE, alpha=0.18)
     ax.plot(dK_grid, 10 ** mu_lin, "-.", color=TEAL, lw=1.35, label="Log-Linear GP")

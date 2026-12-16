@@ -1,15 +1,18 @@
-# Physics-Informed Residual Surrogate Digital Twin & Adaptive POMDP Inspection Planning for Pressurized Hydrogen Pipelines (Paper 7)
+# Physics-Informed Residual Surrogate Digital Twin & Adaptive POMDP Inspection Planning for Pressurized Hydrogen Pipelines
 
+[![Live Digital Twin Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://h2-digital-twin-pomdp-bcyryqk2w3ybqgnxvacehx.streamlit.app/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/h2-digital-twin-pomdp/blob/main/notebooks/colab_runner.ipynb)
 
-Closed-loop **Physics-Informed Digital Twin** and **Frailty-Aware Grid-Bayes POMDP** inspection planner uniting coupled chemo-elastoplastic hydrogen fracture kinetics ([Paper 6](https://github.com/kingsleynwoke/h2-phasefield-paris)), persistent NDT detectability frailty ([Paper 1](https://github.com/kingsleynwoke/repeated-inspection-bounds)), and 2-axis X65 pipeline fracture/risk mechanics ([Paper 3](https://github.com/kingsleynwoke/hydrogen-inspection-windows)).
+**Live Interactive Dashboard:** https://h2-digital-twin-pomdp-bcyryqk2w3ybqgnxvacehx.streamlit.app/
+
+Closed-loop **Physics-Informed Digital Twin** and **Adaptive Grid-Bayes POMDP** inspection planner uniting coupled chemo-elastoplastic hydrogen fracture kinetics ([h2-phasefield-paris](https://github.com/kingsleynwoke/h2-phasefield-paris)), correlated NDT detectability bounds ([repeated-inspection-bounds](https://github.com/kingsleynwoke/repeated-inspection-bounds)), and 2-axis API 5L X65 pipeline fracture/risk mechanics ([hydrogen-inspection-windows](https://github.com/kingsleynwoke/hydrogen-inspection-windows)).
 
 ## Key Verified Results
 
 ### 1. Five-Model × Five-Split Multi-Fidelity Surrogate Benchmark (65 NIST API 5L X52 & X70 Points)
 | Model | 5-Fold CV RMSE | High-$\Delta K$ OOD | Blind X52→X70 | Reverse X70→X52 | 1→0.1 Hz Freq. |
 |---|---:|---:|---:|---:|---:|
-| Pure Physics Prior (Paper 6) | 0.281 | 0.347 | 0.204 | 0.325 | **0.067** |
+| Pure Physics Prior (Damköhler law) | 0.281 | 0.347 | 0.204 | 0.325 | **0.067** |
 | **Physics-Informed GP (PI-GP)** | 0.062 | 0.264 | **0.163** | 0.254 | 0.106 |
 | PI-Residual MLP Ensemble (5-member) | 0.057 | **0.237** | 0.590 | 0.252 | 0.406 |
 | Log-Linear-Mean GP (Paris trend) | **0.057** | 0.247 | 0.269 | **0.225** | 0.373 |
