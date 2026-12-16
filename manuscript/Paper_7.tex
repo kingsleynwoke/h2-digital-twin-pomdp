@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{172631}
 \definecolor{algbg}{HTML}{F5F8FA}
 \hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
-pdftitle={Physics-informed multi-fidelity surrogate digital twin and frailty-aware POMDP inspection planning for hydrogen-assisted fatigue},
+pdftitle={Physics-informed residual surrogate digital twin and frailty-aware POMDP inspection planning for hydrogen-assisted fatigue},
 pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
@@ -22,8 +22,8 @@ pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
 \captionsetup[figure]{name=Fig.}
 \setlength\parindent{1em}
 \setlength\columnsep{6.5mm}
-\setlength\textfloatsep{12pt plus 2pt minus 3pt}
-\setlength\dbltextfloatsep{13pt plus 2pt minus 3pt}
+\setlength\textfloatsep{10pt plus 2pt minus 2pt}
+\setlength\dbltextfloatsep{10pt plus 2pt minus 2pt}
 \renewcommand{\dbltopfraction}{.88}
 \renewcommand{\topfraction}{.88}
 \renewcommand{\textfraction}{.09}
@@ -44,7 +44,7 @@ pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
 \hyphenation{MPa HEDE Table Section Appendix surrogate frailty}
 \twocolumn[{
 \begingroup\parindent=0pt
-{\raggedright\fontsize{18.2}{21.2}\selectfont Physics-informed multi-fidelity surrogate digital twin and frailty-aware POMDP inspection planning for hydrogen-assisted fatigue
+{\raggedright\fontsize{18.2}{21.2}\selectfont Physics-informed residual surrogate digital twin and frailty-aware POMDP inspection planning for hydrogen-assisted fatigue
 \par}
 \vspace{9pt}
 {\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}
@@ -84,15 +84,17 @@ In companion studies, we established the deterministic continuum kinetics and op
 While open-loop scheduling provides rigorous pre-committed risk guarantees, operational pipeline integrity management is \emph{sequential and partially observable}. Operators execute in-line electromagnetic acoustic transducer (EMAT) or ultrasonic (UT) runs, receive noisy depth and length readings (subject to systematic undercall~\cite{phmsa} and benign shallow mill/lamination false calls) or negative-evidence clean scans, and must decide online whether to continue operation, tighten inspection intervals, derate pressure, or excavate and repair. High-fidelity 2D finite-element phase-field solvers require minutes to hours per specimen and cannot sit directly inside an online Bayesian filter or a 10,000-asset lifecycle planner. Conversely, purely data-driven machine learning surrogates trained on sparse laboratory scatter can violate Paris-law scaling or drift unpredictably during out-of-distribution (OOD) extrapolation~\cite{karniadakis,raissi,rasmussen}. Meanwhile, adaptive POMDP and dynamic Bayesian network planners~\cite{bismut,morato,papakonstantinou,andriotis} almost universally assume conditionally independent inspections given crack size, leaving them exposed to over-optimistic belief contraction when persistent undetectable flaws exist~\cite{paper1}.
 
 \subsection{Contributions}
-This paper closes the multiscale loop with an auditable, uncertainty-quantified \emph{Physics-Informed Digital Twin and Frailty-Aware POMDP} framework delivering four concrete contributions:
+This paper closes the multiscale loop with an auditable, uncertainty-quantified \emph{Physics-Informed Digital Twin and Frailty-Aware POMDP} framework (overviewed in Fig.~\ref{fig:arch}) delivering four concrete contributions:
 \begin{enumerate}
-  \item \textbf{Multi-fidelity Physics-Informed Residual GP (PI-GP) vs.\ four baselines:} Embedding the smooth Damk\"ohler saturation factor $s(\Pi)\in[0,1]$ and Modified Paris' Law prior into an exact Cholesky ARD Mat\'ern-5/2 GP trained on 65 sub-pixel digitized NIST API~5L~X52/X70 records~\cite{slifka2012,drexler2017}, we benchmark against pure physics, log-linear Paris GP, a 5-member heteroscedastic residual MLP ensemble, and a constant-mean black-box GP across five interpolation and OOD splits (high-$\dk$, X52$\to$X70, X70$\to$X52, and $1\to 0.1$~Hz frequency transfer) with full RMSE, NLPD, and 95\% coverage evaluation.
+  \item \textbf{Physics-Informed Residual GP (PI-GP) vs.\ four baselines:} Embedding the smooth Damk\"ohler saturation factor $s(\Pi)\in[0,1]$ and Modified Paris' Law prior into an exact Cholesky ARD Mat\'ern-5/2 GP trained on 65 sub-pixel digitized NIST API~5L~X52/X70 records~\cite{slifka2012,drexler2017}, we benchmark against pure physics, log-linear Paris GP, a 5-member heteroscedastic residual MLP ensemble, and a constant-mean black-box GP across five interpolation and OOD splits (high-$\dk$, X52$\to$X70, X70$\to$X52, and $1\to 0.1$~Hz frequency transfer) with full RMSE, NLPD, and 95\% coverage evaluation.
   \item \textbf{PI-GP-driven SMC Digital Twin with exact Liu--West shrinkage \& 200-flaw calibration audit:} We wire both PI-GP mean and epistemic variance $\sigma_{\rm epi}(\mathbf{x})$ directly into a 2,048-particle Sequential Monte Carlo (SMC) filter tracking $(a_t,c_t,\ln X_C,\eta_{\rm pod},z_{\rm epi})$ with exact variance-preserving Liu--West (2001) kernel shrinkage~\cite{liuwest}, benchmarking honest wall-clock latency and validating empirical 90\% credible-interval coverage across 200 random hidden flaws.
   \item \textbf{Exact Grid-Bayes belief-space POMDP with out-of-sample policy optimization:} Replacing ad-hoc heuristics with a vectorized exact Hidden Markov Grid-Bayes filter over $(a_t,\eta_{\rm pod})$ driven directly by posterior 1-year failure risk $r_1(b_t)$, we optimize POMDP thresholds $(r_{\rm insp}^*,r_{\rm rep}^*,r_{\rm der}^*)$ and open-loop cutoffs $d_{\rm acc}^*$ strictly on an independent training cohort ($N=2,500$) and evaluate out-of-sample on 10,000 unseen paired 40-year X65 assets with realistic benign false-call indications and exact paired Value-of-Information (VoI) standard errors.
   \item \textbf{Frailty isolation, undercall stress, NPV discounting, and false-call sweep:} Evaluating identical optimized POMDP thresholds with and without $\eta_{\rm pod}$ inside Bayes' rule proves that omitting persistent frailty causes severe failure amplification ($+65\%$ failures under $\sigma_\eta=1.0$). Positive VoI over both periodic and cost-optimal Pareto~14 schedules holds across all eight cost, $3\%$--$5\%$ NPV discounting, and benign false-call regimes ($\lambda_{\rm false}\in[0,1]$).
 \end{enumerate}
 
-\section{Physics-informed multi-fidelity surrogate}
+\fig{fig0_architecture_geometry}{Overview of the physical pipeline problem and closed-loop Digital Twin architecture. (a) Pressurized 24-inch API~5L~X65 gaseous hydrogen transmission pipe ($D=610$~mm, $t=15.9$~mm, $p_{\max}=10$~MPa) containing an external axial semi-elliptical surface flaw $(a_t,2c_t)$ with crack-tip hydrogen plastic zone $r_p$, Damk\"ohler number $\Pi$, EMAT in-line inspection, and $0.8t$ / BS~7910 FAD failure boundary. (b) Five-stage closed-loop workflow fusing the continuum-derived Damk\"ohler prior and 65 NIST measurements into a $5.9\,\mu\mathrm{s}$ residual GP surrogate, a frailty-aware Bayesian digital twin, and an out-of-sample risk-based POMDP planner.}{fig:arch}
+
+\section{Physics-informed residual surrogate}
 \subsection{Self-contained Damk\"ohler Modified Paris' Law prior}
 Let $\mathbf{x} = (\log_{10}\dk,\;s(\Pi),\;\sigma_{y0}/450,\;I_{\rm vint})^\top \in \mathbb{R}^4$ denote the smooth dimensionless input vector describing stress-intensity range $\dk$ ($\ku$), bounded Damk\"ohler hydrogen saturation $s(\Pi)\in[0,1]$, normalized yield strength, and vintage indicator ($I_{\rm vint}\in\{0,1\}$). Using $s(\Pi)$ in place of raw $\log_{10}\Pi$ eliminates arbitrary discontinuities between ambient air ($p_{\mathrm{H}_2}=0 \Rightarrow s\equiv 0$) and pressurized hydrogen. Following Ref.~\cite{paper6}, the cyclic plastic-zone radius and Damk\"ohler transport similarity parameter are
 \begin{equation}
@@ -116,7 +118,7 @@ Explicitly, with $\xi = \sqrt{1000}\,\dk$ ($\mathrm{N}/\mathrm{mm}^{3/2}$), the 
 with Abel--Noble fugacity $f_{\mathrm{H}_2}=p_{\mathrm{H}_2}\exp[b_{\rm AN}p_{\mathrm{H}_2}/(R_g T)]$, $b_{\rm AN}=1.584\times 10^{-5}\,\mathrm{m}^3/\mathrm{mol}$, $T=293.15$~K. In the diffusion-starved ($f_{\rm eff}\to\infty$, $\Pi\to 0$) or zero-pressure ($p_{\mathrm{H}_2}\to 0$) limit, Eq.~\eqref{eq:prior} recovers $\dot{a}_{\rm air}$ identically.
 
 \subsection{Exact Cholesky residual GP and benchmark baselines}
-Let $\mathcal{D}=\{(\mathbf{x}_i, y_i)\}_{i=1}^{N}$ denote the $N=65$ real sub-pixel digitized NIST experimental observations ($y_i = \log_{10}(\dd a/\dd N)_i$ in mm/cycle): 38 API~5L~X52 points (modern and vintage steel in $5.5$~MPa $\mathrm{H}_2$ at $1$~Hz and ambient air~\cite{slifka2012}) and 27 API~5L~X70 points ($5.5$~MPa $\mathrm{H}_2$ at $1$~Hz and $0.1$~Hz, plus air~\cite{drexler2017}). The Physics-Informed Residual GP (PI-GP) models the latent discrepancy $r(\mathbf{x}) = y(\mathbf{x}) - m_{\rm phys}(\mathbf{x})$ as a zero-mean Gaussian process~\cite{rasmussen,kennedy2001}:
+Let $\mathcal{D}=\{(\mathbf{x}_i, y_i)\}_{i=1}^{N}$ denote the $N=65$ real sub-pixel digitized NIST experimental observations ($y_i = \log_{10}(\dd a/\dd N)_i$ in mm/cycle): 38 API~5L~X52 points (modern and vintage steel in $5.5$~MPa $\mathrm{H}_2$ at $1$~Hz and ambient air~\cite{slifka2012}) and 27 API~5L~X70 points ($5.5$~MPa $\mathrm{H}_2$ at $1$~Hz and $0.1$~Hz, plus air~\cite{drexler2017}). The Physics-Informed Residual GP (PI-GP) casts discrepancy modeling as an additive ($\rho=1$) special case of Kennedy--O'Hagan physics--data calibration~\cite{rasmussen,kennedy2001}, placing a zero-mean Gaussian process on the latent log-rate discrepancy $r(\mathbf{x}) = y(\mathbf{x}) - m_{\rm phys}(\mathbf{x})$:
 \begin{equation}
   r(\mathbf{x}) \sim \mathcal{GP}\!\big(0,\; k_{\rm M52}(\mathbf{x},\mathbf{x}')\big),
   \qquad
@@ -287,7 +289,7 @@ To model industrial EMAT operations realistically---and avoid the artificial reg
 To guarantee zero overfitting and apples-to-apples fairness, we optimize both the open-loop repair cutoffs $d_{\rm acc}^*\in[0,4.0]$~mm (for Periodic~2y and Paper~3's Pareto~14) and the POMDP risk thresholds $(r_{\rm insp}^*,r_{\rm rep}^*,r_{\rm der}^*)$ on an independent training cohort ($N_{\rm train}=2,500$, seed 1001, $\sigma_\eta=0.5$). Under realistic false calls ($\lambda_{\rm false}=0.5$), training selects $d_{\rm acc}^*=2.0$~mm for both open-loop schedules and $(r_{\rm insp}^*=0.004,\; r_{\rm rep}^*=0.006)$ for the Frailty-Aware POMDP ($\sigma_{\rm mod}=0.8$). Crucially, the \textbf{Naive Independent POMDP} runs the \emph{exact same} frozen $(r_{\rm insp}^*,r_{\rm rep}^*)$ differing solely by setting $\sigma_{\rm mod}=0$ inside Bayes' rule. All policies are then frozen and evaluated strictly out-of-sample on $N_{\rm test}=10,000$ unseen common-random-number (CRN) assets, reporting paired Value of Information $\widehat{\mathrm{VoI}}=\frac{1}{N}\sum_i(J_i^{\rm 2y,3mm}-J_i^{\rm pol})$ with paired standard error $\mathrm{SE}_{\rm paired}$ and rolling 1-year peak failure rate $r_{\rm roll}$.
 
 \section{Results and discussion}
-\subsection{Multi-fidelity surrogate accuracy, OOD transfer, and latency}
+\subsection{Physics-informed surrogate accuracy, OOD transfer, and latency}
 Table~\ref{tab:surrogate} and Fig.~\ref{fig:surrogate} present the five-model, five-split surrogate benchmark across all 65 NIST API~5L~X52 and X70 observations.
 
 \begin{table*}[!tb]
@@ -307,7 +309,7 @@ Black-Box GP (Const.\ Mean)&0.060&\textbf{$-1.58$}&0.892&0.443&0.53&0.900&0.631&
 \end{tabular*}
 \end{table*}
 
-\fig{fig1_surrogate_uq}{Five-model multi-fidelity surrogate benchmark on 65 real NIST API~5L~X52 and X70 records. (a) High-$\dk$ extrapolation on X52 ($5.5$~MPa, $1$~Hz) trained solely on $\dk\le 18\ku$: the black-box GP bends downward non-physically, the log-linear GP overshoots monotonically, whereas the PI-GP smoothly follows the Damk\"ohler prior with calibrated 95\% uncertainty bands. (b) RMSE comparison across 5-fold CV and three OOD generalization regimes; PI-GP is the sole model achieving uniformly low error across every regime.}{fig:surrogate}
+\fig{fig1_surrogate_uq}{Five-model physics-informed surrogate benchmark on 65 real NIST API~5L~X52 and X70 records. (a) High-$\dk$ extrapolation on X52 ($5.5$~MPa, $1$~Hz) trained solely on $\dk\le 18\ku$: the black-box GP bends downward non-physically, the log-linear GP overshoots monotonically, whereas the PI-GP smoothly follows the Damk\"ohler prior with calibrated 95\% uncertainty bands. (b) RMSE comparison across 5-fold CV and three OOD generalization regimes; PI-GP is the sole model achieving uniformly low error across every regime.}{fig:surrogate}
 
 Four clear scientific conclusions emerge from Table~\ref{tab:surrogate} and Fig.~\ref{fig:surrogate}:
 \begin{enumerate}
@@ -448,9 +450,9 @@ This research did not receive any specific grant from funding agencies in the pu
 \section*{Data and code availability}
 All source code, digitized NIST API~5L~X52/X70 datasets, automated unit tests, experiment and sensitivity scripts, Streamlit dashboard, Dockerfile, and Google Colab GPU notebook are publicly available at \url{https://github.com/kingsleynwoke/h2-digital-twin-pomdp}.
 
-\begingroup\raggedright\fontsize{9}{10.25}\selectfont
+\begingroup\raggedright\fontsize{8.4}{9.4}\selectfont
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2.4pt}\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.1pt}\setlength{\parsep}{0pt}
 \bibitem{asme3112} American Society of Mechanical Engineers. ASME B31.12-2023: Hydrogen Piping and Pipelines. ASME, New York, 2023.
 \bibitem{slifka} Slifka AJ, Drexler ES, Amaro RL, Hayden LE, Stalheim DG, Lauria DS, Hrabe NW. Fatigue measurement of pipeline steels for the application of transporting gaseous hydrogen. J Press Vessel Technol 2018, 140, 011407. \doi{10.1115/1.4038594}.
 \bibitem{ronevich} Ronevich JA, Somerday BP, San Marchi CW. Effects of microstructure banding on hydrogen assisted fatigue crack growth in X65 pipeline steels. Int J Fatigue 2016, 82, 497--504. \doi{10.1016/j.ijfatigue.2015.09.004}.

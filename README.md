@@ -1,4 +1,4 @@
-# Physics-Informed Multi-Fidelity Surrogate Digital Twin & Frailty-Aware POMDP for Hydrogen Pipelines (Paper 7)
+# Physics-Informed Residual Surrogate Digital Twin & Frailty-Aware POMDP for Hydrogen Pipelines (Paper 7)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/h2-digital-twin-pomdp/blob/main/notebooks/colab_runner.ipynb)
 
