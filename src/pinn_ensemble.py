@@ -23,8 +23,8 @@ def fit_and_eval_pinn_ensemble(X_tr, y_tr, prior_tr, X_te, prior_te, n_members: 
     import torch.nn as nn
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    x_mean = X_tr.mean(axis=0)
-    x_std = np.maximum(X_tr.std(axis=0), 1e-6)
+    from src.surrogate import _safe_standardize_fit
+    x_mean, x_std = _safe_standardize_fit(np.asarray(X_tr, dtype=float))
     Xs_tr = torch.tensor((X_tr - x_mean) / x_std, dtype=torch.float32, device=device)
     r_tr = torch.tensor(y_tr - prior_tr, dtype=torch.float32, device=device).unsqueeze(1)
     Xs_te = torch.tensor((X_te - x_mean) / x_std, dtype=torch.float32, device=device)

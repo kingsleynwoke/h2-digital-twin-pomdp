@@ -8,9 +8,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
 
-from src.physics_prior import PipeSpec, STEEL_PRESETS, newman_raju_pipe_sif, paper6_modified_paris_dadN_mm
+from src.physics_prior import PipeSpec
 from src.surrogate import benchmark_surrogates
-from src.digital_twin import BayesianDigitalTwin, InspectionReading
+from src.digital_twin import BayesianDigitalTwin, InspectionReading, step_single_true_flaw_heun
 
 st.set_page_config(page_title="H2 Pipeline Bayesian Digital Twin", layout="wide")
 st.title("Physics-Informed Hydrogen Pipeline Digital Twin & Adaptive POMDP")
@@ -48,14 +48,8 @@ for step in range(25):
     snap = twin.snapshot()
     rows.append({"t_yr": t, "a_true": a_t * 1000, "p50": snap.a_p50_mm, "p05": snap.a_p05_mm, "p95": snap.a_p95_mm, "risk_1yr": snap.p_fail_next_1yr * 1000, "rul_p10": snap.rul_p10_yr, "eta": snap.eta_mean})
     if step < 24:
-        for _ in range(4):
-            dN = 0.5 * pipe.cycles_per_year / 4.0
-            ka, kc, _ = newman_raju_pipe_sif(a_t, c_t, pipe.hoop_max_MPa, pipe.diameter_m, pipe.wall_m)
-            ra = xc_true * float(paper6_modified_paris_dadN_mm((1 - pipe.R_ratio) * ka, pipe.ramp_freq_Hz, pipe.p_max_MPa, pipe.R_ratio, pipe.grade)) * 1e-3
-            rc = xc_true * float(paper6_modified_paris_dadN_mm((1 - pipe.R_ratio) * kc, pipe.ramp_freq_Hz, pipe.p_max_MPa, pipe.R_ratio, pipe.grade)) * 1e-3
-            a_t = min(a_t + dN * ra, 0.90 * pipe.wall_m)
-            c_t += dN * rc
-        twin.propagate(0.5)
+        a_t, c_t = step_single_true_flaw_heun(a_t, c_t, xc_true, pipe, 0.5, n_substeps=4, surrogate=pi_gp)
+        twin.propagate(0.5, use_surrogate=True)
 
 df = pd.DataFrame(rows)
 c1, c2, c3, c4 = st.columns(4)

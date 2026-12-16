@@ -1,0 +1,2 @@
+n_flaws,n_evals,n_miss_evals,frailty_cov90,naive_cov90,frailty_cov90_after_misses,naive_cov90_after_misses,frailty_depth_rmse_mm,naive_depth_rmse_mm,frailty_brier,naive_brier,obs_1yr_fail_rate,frailty_pred_1yr_fail_rate,naive_pred_1yr_fail_rate
+200,588,364,0.891156462585034,0.7959183673469388,0.8681318681318682,0.8214285714285714,0.7845034323506612,0.8390345316316594,0.004798786500703168,0.003947904287668551,0.006802721088435374,0.00430509164092558,0.004904729838378628

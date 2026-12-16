@@ -1,4 +1,5 @@
 component,latency_ms,notes
-"PI-GP surrogate (10,000 queries)",40.19,Exact Cholesky mean + epistemic/aleatoric SD
-PI-GP surrogate (single query),0.00402,~1e7x faster than 2D FEniCSx C(T) run
-"SMC Particle Filter (2,048 particles, 1-yr cycle)",12.87,Propagate + Bayes update + 1-yr risk forecast
+"PI-GP surrogate (10,000 queries)",58.98,BLAS Matern-5/2 exact mean + epistemic/aleatoric SD
+PI-GP surrogate (single query),0.0059,>1e7x faster than 2D FEniCSx C(T) simulation
+"SMC Twin (2,048 particles, PI-GP active)",346.78,Heun propagate + PI-GP epistemic UQ + Bayes + 1-yr risk
+"SMC Twin (2,048 particles, analytical prior)",21.34,Fast Paper 6 analytical prior + Liu-West Bayes + risk
