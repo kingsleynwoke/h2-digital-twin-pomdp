@@ -1,3 +1,5 @@
+> **Archived version.** Kept as a record of the earlier paper. The earlier paper is being replaced by a new study, which is in preparation. See the [main branch](https://github.com/kingsleynwoke/h2-digital-twin-pomdp).
+
 # Physics-Informed Residual Surrogate Digital Twin & Adaptive POMDP Inspection Planning for Pressurized Hydrogen Pipelines
 
 [![Live Digital Twin Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://h2-digital-twin-pomdp-bcyryqk2w3ybqgnxvacehx.streamlit.app/)
